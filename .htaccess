@@ -1,0 +1,17 @@
+DirectoryIndex home.php index.php
+Options -Indexes
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Redirect direct access to config.php to home page
+RewriteRule ^config\.php$ home.php [L,R=301]
+
+# Handle 404 errors
+ErrorDocument 404 /home.php
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
